@@ -89,6 +89,14 @@ bacteremia. Each cutoff is "at or above" against "below":
 
 The same five cutoffs are read against culture alone in the same workflow.
 
+**Visual figures, Gallery, and Publication draft.** Across all four workflows, eight single-unit charts accompany the
+tables and populate the project's **Gallery** (`targets: ['publication', 'gallery']`): admitted patients by clinical
+diagnosis (`n = 914`, horizontal bars) and CRP (mg/L) range by diagnosis (`n = 882`, strip plot ordered by median) in
+Workflow 1; malaria test sensitivity (%) and LR+ against PCR in Workflow 2; RDT LR+ without versus after recent
+antimalarials in Workflow 3; and CRP/PCT sensitivity (%) and LR+ against bacteremia in Workflow 4. Ten source-verified
+IMRaD draft notes (marked *Draft for practitioner review*), three structured objectives, citations (Post et al. Dryad
+2021; PLoS NTDs 2021), and all Publication draft slots are included in `fieldwork-project.json.gz`.
+
 **How the figures were checked.** Every count above was counted again in Python from `data/ims-febrile-illness.csv`,
 and the from-scratch test in Fieldwork checks each one. An interval is exact (Clopper-Pearson) where its denominator is
 under 300, and the Wilson score from 300. A likelihood ratio's interval is the Katz log interval of a ratio of two
