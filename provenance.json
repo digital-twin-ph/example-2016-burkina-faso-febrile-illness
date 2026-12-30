@@ -1,0 +1,69 @@
+{
+ "schema": "fieldwork/example-provenance/1",
+ "retrieved": "2026-12-24",
+ "title": "Febrile illness, Nanoro, Burkina Faso, 2016-2017",
+ "source": {
+  "repository": "Dryad",
+  "doi": "10.5061/dryad.rjdfn2z9m",
+  "page": "https://datadryad.org/dataset/doi:10.5061/dryad.rjdfn2z9m",
+  "title": "Differentiating causes of febrile illness in Burkina Faso: data from an accuracy study comparing gold standard culture techniques with a haemocytometry based algorithm (IMS), procalcitonin (PCT) and C-reactive protein (CRP)",
+  "authors": [
+   "Annelies Post",
+   "Berenger Kaboré",
+   "André van der Ven",
+   "Quirijn de Mast"
+  ],
+  "version": 3,
+  "published": "2021-02-15",
+  "file": {
+   "name": "IMS_DRYAD-2.xlsx",
+   "bytes": 700128,
+   "sha256": "82a16a27151b2e15dc129a6c4330144fb1c932a3217f6960eea461e703124c49",
+   "keptAs": "source/IMS_DRYAD-2.xlsx"
+  }
+ },
+ "publishedIn": "Post A, Kaboré B, and others. PLoS Neglected Tropical Diseases 2021;15(3):e0009187. doi:10.1371/journal.pntd.0009187. Open, CC BY 4.0. PMC7951874.",
+ "definitionsFrom": {
+  "what": "S1 Data, the paper's supplement: the malaria PCR threshold and the bacteremia definition the workflows apply as rules",
+  "file": "journal.pntd.0009187.s001.docx",
+  "bytes": 33559,
+  "sha256": "f8f0df371efaa434f6a7c0d6f427aaf7f93cf3a0c50622b7ce8c09a9ba0ed4da",
+  "retrieved": "2026-12-29",
+  "kept": "not in this repository; CC BY 4.0, cited"
+ },
+ "relatedWorks": [
+  "doi:10.1186/s12916-019-1334-5 (BMC Medicine 2019, Dryad's primary article, open)",
+  "doi:10.1016/j.cmi.2020.05.029",
+  "doi:10.1371/journal.pone.0242507 (open)"
+ ],
+ "study": {
+  "registration": "NCT02669823",
+  "enrolment": "March 2016 to mid-2017",
+  "enrolmentSampling": "not stated"
+ },
+ "licence": "CC0-1.0, as Dryad publishes the data.",
+ "transcription": {
+  "data/ims-febrile-illness.csv": {
+   "script": "scripts/convert.py",
+   "runtime": "Python with openpyxl 3.1.5, run with python -I",
+   "rows": 914,
+   "columns": 129,
+   "bytes": 436059,
+   "sha256": "e569721f7076091bc36811e9f54d793528227bcd1e79bc0256bd45e90500b1fc",
+   "writes": "each cell as the workbook stores it: whole numbers as integers, other numbers with the shortest digits that read back to the same double, text as it is, an empty cell empty; two unnamed empty columns left out"
+  },
+  "data/ims-febrile-illness_dictionary.csv": {
+   "script": "scripts/convert.py",
+   "rows": 129,
+   "bytes": 14253,
+   "sha256": "a7cd3d18ea045d5f8937e5f8b5c9bbe5e90acccbe7383e1543e446774f59e698",
+   "writes": "variable, label, description, scale, source: the Legend's explanation and labels; where the data contradict the Legend, the finding; nominal where the Legend gives codes. RET_HE is not in the Legend."
+  }
+ },
+ "limits": [
+  "Which of sexe 1 and 2 is male is not stated; the Legend's 0 and 1 are not in the data.",
+  "CRP_mgdl is in mg/L, not mg/dl as its name and the Legend say.",
+  "How patients were enrolled is not stated, so the predictive values are withheld.",
+  "The rules apply the definitions as S1 Data states them; they are not checked against the authors' code."
+ ]
+}

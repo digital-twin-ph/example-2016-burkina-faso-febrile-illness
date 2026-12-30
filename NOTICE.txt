@@ -1,0 +1,27 @@
+Febrile illness, Nanoro, Burkina Faso, 2016-2017
+================================================
+
+Source:   Post A, Kabore B, van der Ven A, de Mast Q. Differentiating causes
+          of febrile illness in Burkina Faso: data from an accuracy study
+          comparing gold standard culture techniques with a haemocytometry
+          based algorithm (IMS), procalcitonin (PCT) and C-reactive protein
+          (CRP). Dryad, version 3, published 2021-02-15.
+          doi:10.5061/dryad.rjdfn2z9m
+          File IMS_DRYAD-2.xlsx (retrieved 2026-12-24, 700,128 bytes, sha256
+          82a16a27151b2e15dc129a6c4330144fb1c932a3217f6960eea461e703124c49),
+          kept as source/IMS_DRYAD-2.xlsx.
+
+Published: Post A, Kabore B, and others. PLoS Neglected Tropical Diseases
+          2021;15(3):e0009187. doi:10.1371/journal.pntd.0009187. CC BY 4.0.
+          Its supplement S1 Data states the reference definitions the
+          workflows apply. Trial registration NCT02669823.
+
+Terms:    CC0 1.0, as Dryad publishes the data. The LICENSE file (CC0) covers
+          this repository's own files too.
+
+Changed:  Nothing in the values. scripts/convert.py writes the workbook's
+          Data sheet as data/ims-febrile-illness.csv (914 rows, 129 columns;
+          two unnamed empty columns left out) and its Legend sheet as
+          data/ims-febrile-illness_dictionary.csv. Where the data contradict
+          the Legend, the dictionary says so; the codes are not changed. A
+          column the Legend gives codes for is stated as nominal.

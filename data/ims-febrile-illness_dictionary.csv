@@ -1,0 +1,130 @@
+variable,label,description,scale,source
+Age_category,Age category,"1: <5 years, 2: 5 years or older",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+sexe,Sexe,"0: male, 1: female The Legend gives 0: male, 1: female, but the data hold 1 (529 rows) and 2 (385 rows), and no 0. Which of 1 and 2 is which is not stated. The study's paper gives male-to-female ratios of 1.51 under 5 years and 1.26 from 5 years (Post and others 2021, Table 1); the file's ratios of 1 to 2 are 1.49 and 1.28, close to those if 1 is male, but that is a reading, not a statement.",nominal,The workbook's Legend sheet; nominal because the Legend gives codes; the finding checked against the data and Post and others 2021
+pretreatment_malaria,Antimalaria medication past 2 weeks,"0: no, 1: currently taking, 2: currently finished, 3: do not know",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+pretreatment_antibiotics,Antibiotics taken past 2 weeks,"0: no, 1: currently taking, 2: currently finished, 3: do not know",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+onset_fever,Days since onset fever,,,The workbook's Legend sheet
+vomiting_anamnestic,Vomiting,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+abd_pain,abdominal pains,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+diarrhoea,diarrhoea,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+diarrhoea_frequency,number of stools per day,"0: <3x per day, 1: 3 or more per day",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+diarrhoea_duration_days,Number of days since onset diarrea,,,The workbook's Legend sheet
+runny_nose,runny nose,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+earpain,earpain,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+throat_ache,throat ache,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+cough,cough,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+productive_cough,productive cough,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+dyspnoa,dyspnoea,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+dysuria,dysuria,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+other_miction_problem,other mictions issues,,,The workbook's Legend sheet
+myalgia,myalgia,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+arthralgia,arthralgia,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+skin_condition_unspecified,rash or other skin conditions,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+iritability,iritability,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+convulsions,convulsions,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+lethargy,lethargy,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+pulse_enrollment,heartrate at inclusion,beats per minute,,The workbook's Legend sheet
+bldpres_enrollment_sys,systolic bloodpressure at inclusion,mmHg,,The workbook's Legend sheet
+bldpres_enroll_dia,diastolic bloodpressure at inclusion,mmHg,,The workbook's Legend sheet
+temp_enrollment,temperature at inclusion,celcius,,The workbook's Legend sheet
+rsp_rate_enrollment,respiratory rate at inclusion,breaths per minute,,The workbook's Legend sheet
+haz06,height for age Z-score,,,The workbook's Legend sheet
+waz06,weight for age Z-score,,,The workbook's Legend sheet
+whz06,weight for height Z-score,,,The workbook's Legend sheet
+bmiz06,BMI Z-score,,,The workbook's Legend sheet
+bmi,BMI calculated,,,The workbook's Legend sheet
+pulmonary_wheezing,wheezing at auscultation,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+pulmonary_rhonchi,rhonchi at auscultation,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+normal_pulmones,normal chest auscultation,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+chest_indrawing_enrollment,chest indrawing at inclusion,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+nasal_flaring_enrollment,nasal flaring at inclusion,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+abd_auscultation,normal abdominal auscultation sound,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+abd_pain_palpation,pain at abdominal palpation,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+hepatomegaly,hepatomegaly,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+splenomegaly,splenomegaly,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+neck_stiffness_enrollment,neck stiffness,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+emv_e,glasgow coma scale; eye,,,The workbook's Legend sheet
+emv_m,glasgow coma scale; movement,,,The workbook's Legend sheet
+emv_v,glasgow coma scale; verbal,,,The workbook's Legend sheet
+emv,total,"<5 years: max 5, 5 or older: max 15",,The workbook's Legend sheet
+Antibiotics_at_admission,Antibiotics given at hospitalisation,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+Antimalarials_at_admission,antimalaria given at hospitalisation,"0: no, 1: yes",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+Days_of_hospitalisation,Total days in hospital,days,,The workbook's Legend sheet
+Cured,Mode of exit out of the hospital,"1: cured, 2: referred to larger hospital, 3: left against medical advise, 4: died Code 4, died, is in the Legend; the data hold 50 rows with it.",nominal,The workbook's Legend sheet; nominal because the Legend gives codes; the finding checked against the data and Post and others 2021
+diagnosis_discharge_1,Clinical diagnosis at discharge,,,The workbook's Legend sheet
+diagnosis_discharge_2,Clinical diagnosis at discharge (second diagnosis),,,The workbook's Legend sheet
+malaria_RDT_hrp,rapid diagnostic test on HRP,"0: negative, 1: positive",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+malaria_RDT_pldh,rapid diagnostic test on pLDH,"0: negative, 1: positive",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+malaria_thick_smear,malaria microscopy (>1 parasite),"0: negative, 1: positive",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+malaria_parasite_density,microscopy parasite density,parasites/ml,,The workbook's Legend sheet
+gametocytes,gametocytes in microscopy,"0: negative, 1: positive",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+species_m___1,malaria parasite species,"0: negative, 1: falciparum, 2: falciparum+malariae",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+culture_wbclt,Conclusion of bloodculture 1,"0: negative, 1: positive Whether the first culture bottle flagged positive, contaminants included: 125 rows, of which 33 are contaminants, 12 grew nothing and 1 is negative in the conclusion. Not bacteremia.",nominal,The workbook's Legend sheet; nominal because the Legend gives codes; the finding checked against the data and Post and others 2021
+pathogen_bloodculture 1,Name pathogen culture 1,,,The workbook's Legend sheet
+culture_wbclt_2,Conclusion of bloodculture 2,,,The workbook's Legend sheet
+pathogen_bloodculture_2,Name pathogen culture 2,,,The workbook's Legend sheet
+bloodcultures_conclusion,Total conclusion both cultures,"Name pathogen ""Negative"", ""No growth"" and ""Contaminant"" mean no pathogen. The study counts coagulase-negative staphylococci and gram-positive bacilli as contaminants (Post and others 2021, S1 Data).",,The workbook's Legend sheet; the finding checked against the data and Post and others 2021
+CSF_rdt,Rapid diagnostic test on cerebrospinal fluid,,,The workbook's Legend sheet
+CSF_conc,conclusion of culture/RDT cerebrospinal fluid,,,The workbook's Legend sheet
+stool_cult,Stool sample culture and microscopy,,,The workbook's Legend sheet
+stool_conc,Conclusion of the stool culture and microscopy,,,The workbook's Legend sheet
+urine_cult,"Urine microscopy, sediment and culture",,,The workbook's Legend sheet
+urine_conc,Conclusion of urine diagnostics,,,The workbook's Legend sheet
+pus_cult,Pus culture,,,The workbook's Legend sheet
+pus_conc,conclusion of the pus culture,,,The workbook's Legend sheet
+other_bacterial_pathogens,pathogens isolated through other cultures than blood culture,,,The workbook's Legend sheet
+ct_malaria_PCR,malaria PCR Ct-value,,,The workbook's Legend sheet
+logstqmalaria,log stq malaria PCR,,,The workbook's Legend sheet
+ParasitesmL_PCR,Conclusion malaria PCR in parasites per ml,"Stored as text in the workbook, every row: numbers written as text, and ""SAMPLE MISSING"" in 8 rows where no sample was left to test. Parasites_uL_PCR holds the same results as numbers.",,The workbook's Legend sheet; the finding checked against the data and Post and others 2021
+Parasites_uL_PCR,Conclusion malaria PCR in parasites per ul,"Empty in 8 rows, the rows ParasitesmL_PCR gives as ""SAMPLE MISSING"". 0 where no parasite was detected. The study counts malaria by PCR above 0.5 parasites per microlitre, or above 0.05 in a patient who recently took antimalarials (Post and others 2021, S1 Data).",,The workbook's Legend sheet; the finding checked against the data and Post and others 2021
+PCR_Aureus_Cq,Cq value of s. aureus PCR on blood,,,The workbook's Legend sheet
+PCR_AureusTm,Tm value of s. aureus PCR on blood,,,The workbook's Legend sheet
+PCR_Haemophilus_Cq,Cq value of haemophilus PCR on blood,,,The workbook's Legend sheet
+PCR_Haemophils_Tm,Tm value of haemophilus PCR on blood,,,The workbook's Legend sheet
+PCR_Pneumoniae_Cq,Cq value of s pneumoniae PCR on blood,,,The workbook's Legend sheet
+PCR_Salmonella_Ct,Ct value of Salmonella PCR on blood,,,The workbook's Legend sheet
+PCRbacteria_conclusion,Summary of positive bacterial PCR's on blood,,,The workbook's Legend sheet
+Nasopharyngeal swab,PCR done on nasopharyngeal swab,"0: negative, 1: positive",nominal,The workbook's Legend sheet; nominal because the Legend gives codes
+Nasopharyngeal_Virus,Which virus isolated in nasopharyngeal swab,,,The workbook's Legend sheet
+Nasopharyngeal_Bacteria,Which bacteria isolated in nasopharyngeal swab,,,The workbook's Legend sheet
+CRP_mgdl,CRP value in mg/dl analyzed by Eliza,"The name and the Legend say mg/dl, but the values (1.56 to 200, median 31.1) are in the range of milligrams per litre, and the study's paper states its CRP cutoff as 20 mg/L.",,The workbook's Legend sheet; the finding checked against the data and Post and others 2021
+PCT_ugL,procalcitonin value in ug/L analyzed by Eliza,,,The workbook's Legend sheet
+Hepatitisserology,Serology on hepatitits,,,The workbook's Legend sheet
+Ultrasound,Ultrasound results,,,The workbook's Legend sheet
+Xray,X-ray results,,,The workbook's Legend sheet
+Other_diagnostic_tests,Conclusion of not previsouly mentioned additional tests,,,The workbook's Legend sheet
+Diagnosis,Diagnosis group as reported in the diagnostic scheme,,,The workbook's Legend sheet
+Diagnosis_2,Potential second diagnosis,,,The workbook's Legend sheet
+Diagnosis_3,Potential third diagnosis,,,The workbook's Legend sheet
+Coinfection,Which type of co-infection,,,The workbook's Legend sheet
+WBC,white bloodcell count,cells/L,,The workbook's Legend sheet
+RBC,red bloodcell count,cells/L,,The workbook's Legend sheet
+HGB,hemoglobin count,g/dl,,The workbook's Legend sheet
+PLT,platelet count,cells/L,,The workbook's Legend sheet
+NEUT_A,neutrophils (absolute number),cells/L,,The workbook's Legend sheet
+LYMP_A,lymphocytes (absolute number),cells/L,,The workbook's Legend sheet
+MONO_A,monocytes (absolute number),cells/L,,The workbook's Legend sheet
+EOSI_A,eosinophils  (absolute number),cells/L,,The workbook's Legend sheet
+BASO_A,basophils  (absolute number),cells/L,,The workbook's Legend sheet
+NEUT_P,neutrophils (percentage of leukocytes),%,,The workbook's Legend sheet
+LYMP_P,lymphocytes (percentage of leukocytes),%,,The workbook's Legend sheet
+MONO_P,monocytes (percentage of leukocytes),%,,The workbook's Legend sheet
+EOSI_P,eosinophils (percentage of leukocytes),%,,The workbook's Legend sheet
+BASO_P,basophils (percentage of leukocytes),%,,The workbook's Legend sheet
+NRBC_A,Nucleated red blood cells (absolute number),cells/L,,The workbook's Legend sheet
+NRBC_P,Nucleated red blood cells (percentage of red bloodcells),%,,The workbook's Legend sheet
+IG_A,immature granulocytes (absolute number),cells/L,,The workbook's Legend sheet
+IG_P,immature granulocytes (percentage of granulocytes),%,,The workbook's Legend sheet
+RET_A,reticulocytes (absolute number),cells/L,,The workbook's Legend sheet
+RET_P,reticulocytes (percentage of red blood cells),%,,The workbook's Legend sheet
+RET_HE,,,,Not in the Legend sheet
+ASLYMP_A,Antibody-synthesizing lymphocytes (absolute number),cells/L,,The workbook's Legend sheet
+ASLYMP_P,Antibody-synthesizing lymphocytes (percentage),%,,The workbook's Legend sheet
+RELYMP_A,reactive lymphocytes (absolute number),cells/L,,The workbook's Legend sheet
+RELYMP_P,reactive lymphocytes (percentage),%,,The workbook's Legend sheet
+NEUTRI,neutrophil reactivity index,cells/L,,The workbook's Legend sheet
+NEUTGI,neutrophil granularity index,%,,The workbook's Legend sheet
+Bactscore,IMS bacterial score,,,The workbook's Legend sheet
+Virscore,IMS viral score,,,The workbook's Legend sheet
+Malscore,IMS malaria score,,,The workbook's Legend sheet
+IMS_final_full_classification,Classification of the IMS,,,The workbook's Legend sheet

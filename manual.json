@@ -1,0 +1,2986 @@
+{
+ "schema": "fieldwork/manual/1",
+ "example": "example-2016-burkina-faso-febrile-illness",
+ "intro": "Builds this example in Fieldwork from an empty canvas. The two files are this repository's own, chosen from a copy you have downloaded.",
+ "workflows": [
+  {
+   "name": "Who came with a fever, and how long did they stay?",
+   "steps": [
+    {
+     "click": "#new-project",
+     "label": "New project",
+     "opens": "New project"
+    },
+    {
+     "fill": "project-name-input",
+     "label": "Name",
+     "value": "Febrile illness, Nanoro, Burkina Faso",
+     "dialog": "New project"
+    },
+    {
+     "click": "#project-create",
+     "label": "Create project",
+     "dialog": "New project"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Who came with a fever, and how long did they stay?"
+    },
+    {
+     "note": "914 patients, children and adults, admitted with a suspected acute febrile illness to the district hospital in Nanoro, Burkina Faso, between March 2016 and mid-2017. One row per patient."
+    },
+    {
+     "source": {
+      "what": "IMS_DRYAD-2.xlsx, the febrile illness study's data as Dryad publishes it (doi:10.5061/dryad.rjdfn2z9m, CC0), its Data sheet written as CSV with no value changed, and its Legend sheet as a data dictionary",
+      "names": [
+       "ims-febrile-illness.csv",
+       "ims-febrile-illness_dictionary.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "patients"
+    },
+    {
+     "select": "patients"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ims-febrile-illness.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ims-febrile-illness_dictionary.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "sexe holds 1 and 2 where the Legend gives 0 for male and 1 for female, and CRP_mgdl is in milligrams per litre whatever its name says: the dictionary describes both. The codes are kept as the file has them."
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Age_category, sexe, Diagnosis, Cured",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Days_of_hospitalisation, onset_fever, temp_enrollment, CRP_mgdl, PCT_ugL",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 914 patients"
+    },
+    {
+     "note": "The dictionary's descriptions are proposed, not applied, until they are read and accepted. It states the 41 columns the Legend gives codes for as categories, so sexe, Cured and Age_category are counted by value rather than averaged."
+    },
+    {
+     "select": "patients"
+    },
+    {
+     "click": "#describe-columns",
+     "label": "Describe columns…",
+     "opens": "What the columns mean"
+    },
+    {
+     "click": "#columns-accept-all",
+     "label": "Accept every proposal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-save",
+     "label": "Save",
+     "dialog": "What the columns mean"
+    },
+    {
+     "add": "descriptive_statistics",
+     "as": "described"
+    },
+    {
+     "connect": {
+      "from": "patients",
+      "to": "described",
+      "port": "records"
+     }
+    },
+    {
+     "select": "described"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Descriptive statistics"
+    },
+    {
+     "choose": "describe-by",
+     "label": "By: describe within each group of",
+     "value": "Age_category",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "note": "Length of stay is long-tailed: the 90th and 95th percentiles say more than its mean."
+    },
+    {
+     "fill": "describe-percentiles",
+     "label": "Percentiles too, for numbers (optional)",
+     "value": "90, 95",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "add": "table_output",
+     "as": "described-shown"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "described-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "described-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The patients, under 5 and 5 or older"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "each column described for children under 5 (Age_category 1) and those 5 or older (2)",
+     "check": "The patients, under 5 and 5 or older"
+    }
+   ]
+  },
+  {
+   "name": "How accurate are two rapid tests and microscopy for malaria, against PCR?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "How accurate are two rapid tests and microscopy for malaria, against PCR?"
+    },
+    {
+     "note": "The same 914 patients. Three tests read at admission, HRP2 and pLDH rapid tests and thick-film microscopy, each against quantitative PCR on the same blood, which the study takes as its reference."
+    },
+    {
+     "source": {
+      "what": "IMS_DRYAD-2.xlsx, the febrile illness study's data as Dryad publishes it (doi:10.5061/dryad.rjdfn2z9m, CC0), its Data sheet written as CSV with no value changed, and its Legend sheet as a data dictionary",
+      "names": [
+       "ims-febrile-illness.csv",
+       "ims-febrile-illness_dictionary.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "tested"
+    },
+    {
+     "select": "tested"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ims-febrile-illness.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ims-febrile-illness_dictionary.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "pretreatment_malaria, malaria_RDT_hrp, malaria_RDT_pldh, malaria_thick_smear",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Parasites_uL_PCR",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 914 patients and their malaria tests"
+    },
+    {
+     "note": "The study's own reference for malaria by PCR: more than 0.5 parasites per microlitre, or more than 0.05 in a patient who took antimalarials in the past two weeks (pretreatment_malaria 1, still taking, or 2, finished). Eight patients had no sample left to test; they are kept, and named."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "reference"
+    },
+    {
+     "select": "reference"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "tested",
+      "to": "reference",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "reference"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for Parasites_uL_PCR\"]",
+     "label": "Unit for Parasites_uL_PCR",
+     "value": "parasites per microlitre",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "shown": "is more than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.5",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "shown": "is more than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.05",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"1\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:pretreatmentMalaria",
+     "shown": "pretreatment_malaria",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "shown": "is more than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.05",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"2\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:pretreatmentMalaria",
+     "shown": "pretreatment_malaria",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "malaria_pcr",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "__notRecorded",
+     "shown": "is not recorded",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "malaria_pcr",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "no sample",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"0\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "malaria_pcr",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"0\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for Parasites_uL_PCR\"]",
+     "label": "Unit for Parasites_uL_PCR",
+     "value": "parasites per microlitre",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Malaria by PCR, as the study defines it"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "study_design",
+     "as": "design"
+    },
+    {
+     "select": "design"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"diagnostic-accuracy\"])",
+     "label": "diagnostic-accuracy",
+     "dialog": "Study design"
+    },
+    {
+     "note": "The paper says patients needing admission for a suspected acute febrile illness were screened and included on clinical criteria, but not whether every such patient was, or how they were chosen. So how people came into the study is not stated, and the predictive values are withheld: they would hold only for a series taken as it came."
+    },
+    {
+     "fill": "design-period",
+     "label": "Study period, as it should read in a title",
+     "value": "2016–2017",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-unit",
+     "label": "Unit of analysis: what one row counts",
+     "value": "patients",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"SRC.6\"])",
+     "label": "Collected for this study",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "[data-slot=\"method\"][data-slot-question=\"SRC\"]",
+     "label": "method",
+     "value": "a prospective diagnostic accuracy study at the district hospital of Nanoro, Burkina Faso",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "note": "Who allocated an exposure: every patient had every test, so no exposure was allocated, and this question is left unanswered."
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"T1.1\"])",
+     "label": "One period",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"DA1.3\"])",
+     "label": "Not sure or not stated",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"G1.1\"])",
+     "label": "No",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-label",
+     "label": "Label",
+     "value": "A diagnostic accuracy study, enrolment not stated"
+    },
+    {
+     "add": "two_by_two",
+     "as": "accuracy"
+    },
+    {
+     "connect": {
+      "from": "reference",
+      "to": "accuracy",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "design",
+      "to": "accuracy",
+      "port": "design"
+     }
+    },
+    {
+     "select": "accuracy"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has(#twobytwo-rows)",
+     "label": "Each row is one subject, as in a line list",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-outcome",
+     "label": "Outcome column",
+     "value": "malaria_pcr",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-case",
+     "label": "Case",
+     "value": "positive",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-noncase",
+     "label": "Non-case",
+     "value": "negative",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_RDT_hrp\"])",
+     "label": "malaria_RDT_hrp",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_RDT_pldh\"])",
+     "label": "malaria_RDT_pldh",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_thick_smear\"])",
+     "label": "malaria_thick_smear",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-exposed",
+     "label": "Exposed",
+     "value": "1",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-unexposed",
+     "label": "Unexposed",
+     "value": "0",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-level",
+     "label": "Interval level",
+     "value": "95",
+     "shown": "95%",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-label",
+     "label": "Label",
+     "value": "Three malaria tests against PCR"
+    },
+    {
+     "add": "table_output",
+     "as": "accuracy-shown"
+    },
+    {
+     "connect": {
+      "from": "accuracy",
+      "to": "accuracy-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "accuracy-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Three malaria tests against PCR"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "sensitivity, specificity and the likelihood ratios of each test, the predictive values withheld with the reason",
+     "check": "Three malaria tests against PCR"
+    }
+   ]
+  },
+  {
+   "name": "Does recent antimalarial treatment change what the rapid tests say?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Does recent antimalarial treatment change what the rapid tests say?"
+    },
+    {
+     "note": "HRP2, the antigen one rapid test detects, can stay in the blood for weeks after the parasites are cleared. So in a patient treated recently, a positive HRP2 test may no longer mean malaria. pLDH clears with the parasites. The same reference, read separately in patients who took no antimalarials in the past two weeks and in those who did."
+    },
+    {
+     "source": {
+      "what": "IMS_DRYAD-2.xlsx, the febrile illness study's data as Dryad publishes it (doi:10.5061/dryad.rjdfn2z9m, CC0), its Data sheet written as CSV with no value changed, and its Legend sheet as a data dictionary",
+      "names": [
+       "ims-febrile-illness.csv",
+       "ims-febrile-illness_dictionary.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "tested"
+    },
+    {
+     "select": "tested"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ims-febrile-illness.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ims-febrile-illness_dictionary.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "pretreatment_malaria, malaria_RDT_hrp, malaria_RDT_pldh",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Parasites_uL_PCR",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 914 patients and their rapid tests"
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "reference"
+    },
+    {
+     "select": "reference"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "tested",
+      "to": "reference",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "reference"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for Parasites_uL_PCR\"]",
+     "label": "Unit for Parasites_uL_PCR",
+     "value": "parasites per microlitre",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "shown": "is more than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.5",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "shown": "is more than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.05",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"1\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:pretreatmentMalaria",
+     "shown": "pretreatment_malaria",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "greaterThan",
+     "shown": "is more than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.05",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"2\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:pretreatmentMalaria",
+     "shown": "pretreatment_malaria",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "malaria_pcr",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:ParasitesULPCR",
+     "shown": "Parasites_uL_PCR",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "__notRecorded",
+     "shown": "is not recorded",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "malaria_pcr",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "no sample",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"0\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "malaria_pcr",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"0\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for Parasites_uL_PCR\"]",
+     "label": "Unit for Parasites_uL_PCR",
+     "value": "parasites per microlitre",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Malaria by PCR, as the study defines it"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "study_design",
+     "as": "design"
+    },
+    {
+     "select": "design"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"diagnostic-accuracy\"])",
+     "label": "diagnostic-accuracy",
+     "dialog": "Study design"
+    },
+    {
+     "note": "The paper says patients needing admission for a suspected acute febrile illness were screened and included on clinical criteria, but not whether every such patient was, or how they were chosen. So how people came into the study is not stated, and the predictive values are withheld: they would hold only for a series taken as it came."
+    },
+    {
+     "fill": "design-period",
+     "label": "Study period, as it should read in a title",
+     "value": "2016–2017",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-unit",
+     "label": "Unit of analysis: what one row counts",
+     "value": "patients",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"SRC.6\"])",
+     "label": "Collected for this study",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "[data-slot=\"method\"][data-slot-question=\"SRC\"]",
+     "label": "method",
+     "value": "a prospective diagnostic accuracy study at the district hospital of Nanoro, Burkina Faso",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "note": "Who allocated an exposure: every patient had every test, so no exposure was allocated, and this question is left unanswered."
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"T1.1\"])",
+     "label": "One period",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"DA1.3\"])",
+     "label": "Not sure or not stated",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"G1.1\"])",
+     "label": "No",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-label",
+     "label": "Label",
+     "value": "A diagnostic accuracy study, enrolment not stated"
+    },
+    {
+     "add": "table_output",
+     "as": "reference-shown"
+    },
+    {
+     "connect": {
+      "from": "reference",
+      "to": "reference-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "reference-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each patient, with the PCR reference"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "pretreatment_malaria: 0 none in the past two weeks; 1 still taking; 2 finished; 3 does not know. The 8 who do not know are in neither group."
+    },
+    {
+     "add": "select_rows",
+     "as": "untreated"
+    },
+    {
+     "connect": {
+      "from": "reference",
+      "to": "untreated",
+      "port": "records"
+     }
+    },
+    {
+     "select": "untreated"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "pretreatment_malaria",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"0\"])",
+     "label": "0",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "No antimalarials in the past two weeks"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "select_rows",
+     "as": "treated"
+    },
+    {
+     "connect": {
+      "from": "reference",
+      "to": "treated",
+      "port": "records"
+     }
+    },
+    {
+     "select": "treated"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "pretreatment_malaria",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1\"])",
+     "label": "1",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"2\"])",
+     "label": "2",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Antimalarials in the past two weeks"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "two_by_two",
+     "as": "untreated-accuracy"
+    },
+    {
+     "connect": {
+      "from": "untreated",
+      "to": "untreated-accuracy",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "design",
+      "to": "untreated-accuracy",
+      "port": "design"
+     }
+    },
+    {
+     "select": "untreated-accuracy"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has(#twobytwo-rows)",
+     "label": "Each row is one subject, as in a line list",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-outcome",
+     "label": "Outcome column",
+     "value": "malaria_pcr",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-case",
+     "label": "Case",
+     "value": "positive",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-noncase",
+     "label": "Non-case",
+     "value": "negative",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_RDT_hrp\"])",
+     "label": "malaria_RDT_hrp",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_RDT_pldh\"])",
+     "label": "malaria_RDT_pldh",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-exposed",
+     "label": "Exposed",
+     "value": "1",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-unexposed",
+     "label": "Unexposed",
+     "value": "0",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-level",
+     "label": "Interval level",
+     "value": "95",
+     "shown": "95%",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-label",
+     "label": "Label",
+     "value": "Rapid tests, no recent antimalarials"
+    },
+    {
+     "add": "table_output",
+     "as": "untreated-shown"
+    },
+    {
+     "connect": {
+      "from": "untreated-accuracy",
+      "to": "untreated-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "untreated-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Rapid tests, no recent antimalarials"
+    },
+    {
+     "add": "two_by_two",
+     "as": "treated-accuracy"
+    },
+    {
+     "connect": {
+      "from": "treated",
+      "to": "treated-accuracy",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "design",
+      "to": "treated-accuracy",
+      "port": "design"
+     }
+    },
+    {
+     "select": "treated-accuracy"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has(#twobytwo-rows)",
+     "label": "Each row is one subject, as in a line list",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-outcome",
+     "label": "Outcome column",
+     "value": "malaria_pcr",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-case",
+     "label": "Case",
+     "value": "positive",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-noncase",
+     "label": "Non-case",
+     "value": "negative",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_RDT_hrp\"])",
+     "label": "malaria_RDT_hrp",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"malaria_RDT_pldh\"])",
+     "label": "malaria_RDT_pldh",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-exposed",
+     "label": "Exposed",
+     "value": "1",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-unexposed",
+     "label": "Unexposed",
+     "value": "0",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-level",
+     "label": "Interval level",
+     "value": "95",
+     "shown": "95%",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-label",
+     "label": "Label",
+     "value": "Rapid tests, antimalarials in the past two weeks"
+    },
+    {
+     "add": "table_output",
+     "as": "treated-shown"
+    },
+    {
+     "connect": {
+      "from": "treated-accuracy",
+      "to": "treated-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "treated-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Rapid tests, antimalarials in the past two weeks"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "HRP2's specificity lower after recent treatment, pLDH's much the same",
+     "check": "Rapid tests, antimalarials in the past two weeks"
+    }
+   ]
+  },
+  {
+   "name": "Can CRP or procalcitonin rule bacteremia in or out?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Can CRP or procalcitonin rule bacteremia in or out?"
+    },
+    {
+     "note": "The same 914 patients. Bacteremia as the study defines it: a blood culture growing a pathogen, or a positive bacterial PCR on blood in a patient the clinicians suspected of bacteremia. Then CRP and procalcitonin at the cutoffs clinicians use, each read as a test against it."
+    },
+    {
+     "source": {
+      "what": "IMS_DRYAD-2.xlsx, the febrile illness study's data as Dryad publishes it (doi:10.5061/dryad.rjdfn2z9m, CC0), its Data sheet written as CSV with no value changed, and its Legend sheet as a data dictionary",
+      "names": [
+       "ims-febrile-illness.csv",
+       "ims-febrile-illness_dictionary.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "blood"
+    },
+    {
+     "select": "blood"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ims-febrile-illness.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ims-febrile-illness_dictionary.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "CRP_mgdl is in milligrams per litre, whatever its name says: its values run from 1.56 to 200 and the study's cutoff is 20 mg/L. The unit is stated in the rules below; the column keeps its name."
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "bloodcultures_conclusion, PCRbacteria_conclusion, Diagnosis",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "CRP_mgdl, PCT_ugL",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 914 patients, their blood cultures and biomarkers"
+    },
+    {
+     "note": "A pathogen in culture is any conclusion other than Negative, Contaminant or No growth; the study counts coagulase-negative staphylococci and gram-positive bacilli as contaminants. A positive bacterial PCR counts where the clinicians' diagnosis was sepsis, a co-infection or HIV with a superinfection: the study's 'clinical suspicion of bacteraemia'. Culture alone is kept beside it."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "bacteremia"
+    },
+    {
+     "select": "bacteremia"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "blood",
+      "to": "bacteremia",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "bacteremia"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for CRP_mgdl\"]",
+     "label": "Unit for CRP_mgdl",
+     "value": "milligrams per litre",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for PCT_ugL\"]",
+     "label": "Unit for PCT_ugL",
+     "value": "micrograms per litre",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:bloodculturesConclusion",
+     "shown": "bloodcultures_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:bloodculturesConclusion",
+     "shown": "bloodcultures_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Contaminant",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:bloodculturesConclusion",
+     "shown": "bloodcultures_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "No growth",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCRbacteriaConclusion",
+     "shown": "PCRbacteria_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"1\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCRbacteriaConclusion",
+     "shown": "PCRbacteria_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"1\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:Diagnosis",
+     "shown": "Diagnosis",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Sepsis",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCRbacteriaConclusion",
+     "shown": "PCRbacteria_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"2\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCRbacteriaConclusion",
+     "shown": "PCRbacteria_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"2\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:Diagnosis",
+     "shown": "Diagnosis",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Co-infection",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCRbacteriaConclusion",
+     "shown": "PCRbacteria_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"3\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCRbacteriaConclusion",
+     "shown": "PCRbacteria_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-group=\"3\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:Diagnosis",
+     "shown": "Diagnosis",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "HIV with superinfection",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "bacteremia",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "yes",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:bloodculturesConclusion",
+     "shown": "bloodcultures_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"1\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:bloodculturesConclusion",
+     "shown": "bloodcultures_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "Contaminant",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"1\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:bloodculturesConclusion",
+     "shown": "bloodcultures_conclusion",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notEquals",
+     "shown": "is not",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "No growth",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "bacteremia_culture",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "yes",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:CRPMgdl",
+     "shown": "CRP_mgdl",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notLessThan",
+     "shown": "is at least",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "20",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "crp_20",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "at or above",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:CRPMgdl",
+     "shown": "CRP_mgdl",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "lessThan",
+     "shown": "is less than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "20",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "crp_20",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "below",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:CRPMgdl",
+     "shown": "CRP_mgdl",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notLessThan",
+     "shown": "is at least",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "40",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "crp_40",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "at or above",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:CRPMgdl",
+     "shown": "CRP_mgdl",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "lessThan",
+     "shown": "is less than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "40",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "crp_40",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "below",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"6\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:CRPMgdl",
+     "shown": "CRP_mgdl",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"6\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notLessThan",
+     "shown": "is at least",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"6\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "80",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"6\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "crp_80",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"6\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "at or above",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"7\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:CRPMgdl",
+     "shown": "CRP_mgdl",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"7\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "lessThan",
+     "shown": "is less than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"7\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "80",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"7\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "crp_80",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"7\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "below",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"8\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCTUgL",
+     "shown": "PCT_ugL",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"8\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notLessThan",
+     "shown": "is at least",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"8\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.5",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"8\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "pct_0_5",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"8\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "at or above",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"9\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCTUgL",
+     "shown": "PCT_ugL",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"9\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "lessThan",
+     "shown": "is less than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"9\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "0.5",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"9\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "pct_0_5",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"9\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "below",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"10\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCTUgL",
+     "shown": "PCT_ugL",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"10\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "notLessThan",
+     "shown": "is at least",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"10\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"10\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "pct_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"10\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "at or above",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"11\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:PCTUgL",
+     "shown": "PCT_ugL",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"11\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "lessThan",
+     "shown": "is less than",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"11\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"11\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "pct_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"11\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "below",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"0\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "bacteremia",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"0\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "no",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"1\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "bacteremia_culture",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"1\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "no",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Bacteremia, and CRP and procalcitonin at their cutoffs"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "study_design",
+     "as": "design"
+    },
+    {
+     "select": "design"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"diagnostic-accuracy\"])",
+     "label": "diagnostic-accuracy",
+     "dialog": "Study design"
+    },
+    {
+     "note": "The paper says patients needing admission for a suspected acute febrile illness were screened and included on clinical criteria, but not whether every such patient was, or how they were chosen. So how people came into the study is not stated, and the predictive values are withheld: they would hold only for a series taken as it came."
+    },
+    {
+     "fill": "design-period",
+     "label": "Study period, as it should read in a title",
+     "value": "2016–2017",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-unit",
+     "label": "Unit of analysis: what one row counts",
+     "value": "patients",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"SRC.6\"])",
+     "label": "Collected for this study",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "[data-slot=\"method\"][data-slot-question=\"SRC\"]",
+     "label": "method",
+     "value": "a prospective diagnostic accuracy study at the district hospital of Nanoro, Burkina Faso",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "note": "Who allocated an exposure: every patient had every test, so no exposure was allocated, and this question is left unanswered."
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"T1.1\"])",
+     "label": "One period",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"DA1.3\"])",
+     "label": "Not sure or not stated",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"G1.1\"])",
+     "label": "No",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-label",
+     "label": "Label",
+     "value": "A diagnostic accuracy study, enrolment not stated"
+    },
+    {
+     "add": "table_output",
+     "as": "bacteremia-shown"
+    },
+    {
+     "connect": {
+      "from": "bacteremia",
+      "to": "bacteremia-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "bacteremia-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each patient, with bacteremia and the cutoffs"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "two_by_two",
+     "as": "study"
+    },
+    {
+     "connect": {
+      "from": "bacteremia",
+      "to": "study",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "design",
+      "to": "study",
+      "port": "design"
+     }
+    },
+    {
+     "select": "study"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has(#twobytwo-rows)",
+     "label": "Each row is one subject, as in a line list",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-outcome",
+     "label": "Outcome column",
+     "value": "bacteremia",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-case",
+     "label": "Case",
+     "value": "yes",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-noncase",
+     "label": "Non-case",
+     "value": "no",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"crp_20\"])",
+     "label": "crp_20",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"crp_40\"])",
+     "label": "crp_40",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"crp_80\"])",
+     "label": "crp_80",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"pct_0_5\"])",
+     "label": "pct_0_5",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"pct_2\"])",
+     "label": "pct_2",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-exposed",
+     "label": "Exposed",
+     "value": "at or above",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-unexposed",
+     "label": "Unexposed",
+     "value": "below",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-level",
+     "label": "Interval level",
+     "value": "95",
+     "shown": "95%",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-label",
+     "label": "Label",
+     "value": "CRP and procalcitonin against bacteremia"
+    },
+    {
+     "add": "table_output",
+     "as": "study-shown"
+    },
+    {
+     "connect": {
+      "from": "study",
+      "to": "study-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "study-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "CRP and procalcitonin against bacteremia"
+    },
+    {
+     "add": "two_by_two",
+     "as": "culture"
+    },
+    {
+     "connect": {
+      "from": "bacteremia",
+      "to": "culture",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "design",
+      "to": "culture",
+      "port": "design"
+     }
+    },
+    {
+     "select": "culture"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has(#twobytwo-rows)",
+     "label": "Each row is one subject, as in a line list",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-outcome",
+     "label": "Outcome column",
+     "value": "bacteremia_culture",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-case",
+     "label": "Case",
+     "value": "yes",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-noncase",
+     "label": "Non-case",
+     "value": "no",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"crp_20\"])",
+     "label": "crp_20",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"crp_40\"])",
+     "label": "crp_40",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"crp_80\"])",
+     "label": "crp_80",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"pct_0_5\"])",
+     "label": "pct_0_5",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"pct_2\"])",
+     "label": "pct_2",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-exposed",
+     "label": "Exposed",
+     "value": "at or above",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-unexposed",
+     "label": "Unexposed",
+     "value": "below",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-level",
+     "label": "Interval level",
+     "value": "95",
+     "shown": "95%",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-label",
+     "label": "Label",
+     "value": "The same against culture alone"
+    },
+    {
+     "add": "table_output",
+     "as": "culture-shown"
+    },
+    {
+     "connect": {
+      "from": "culture",
+      "to": "culture-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "culture-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The same against culture alone"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "sensitivity falling and specificity rising as each cutoff rises",
+     "check": "CRP and procalcitonin against bacteremia"
+    }
+   ]
+  }
+ ]
+}
