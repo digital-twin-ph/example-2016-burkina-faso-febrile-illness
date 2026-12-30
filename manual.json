@@ -214,6 +214,303 @@
     {
      "see": "each column described for children under 5 (Age_category 1) and those 5 or older (2)",
      "check": "The patients, under 5 and 5 or older"
+    },
+    {
+     "note": "A chart draws one measure, so each chart starts by choosing its rows: one per patient for the count of diagnoses, and CRP for its range."
+    },
+    {
+     "add": "select_rows",
+     "as": "stays"
+    },
+    {
+     "connect": {
+      "from": "patients",
+      "to": "stays",
+      "port": "records"
+     }
+    },
+    {
+     "select": "stays"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"Days_of_hospitalisation\"])",
+     "label": "Days_of_hospitalisation",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "One row per patient (hospital stay)"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "group_table",
+     "as": "diagnoses"
+    },
+    {
+     "connect": {
+      "from": "stays",
+      "to": "diagnoses",
+      "port": "records"
+     }
+    },
+    {
+     "select": "diagnoses"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Total within groups"
+    },
+    {
+     "tick": "group-keep",
+     "label": "Key columns to keep",
+     "values": [
+      "Diagnosis"
+     ],
+     "dialog": "Total within groups"
+    },
+    {
+     "choose": "group-aggregate",
+     "label": "Aggregate",
+     "value": "count",
+     "shown": "Count rows",
+     "dialog": "Total within groups"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Total within groups"
+    },
+    {
+     "fill": "group-label",
+     "label": "Label",
+     "value": "Patients by clinical diagnosis"
+    },
+    {
+     "click": "[data-label-form=\"group-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "diagnoses-chart"
+    },
+    {
+     "connect": {
+      "from": "diagnoses",
+      "to": "diagnoses-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "diagnoses-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Admitted febrile patients by clinical diagnosis (n = 914)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Malaria (191), viral RTI (153), and sepsis (85) lead admissions at Nanoro district hospital, 2016–2017",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Patients",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Clinical diagnosis",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021 (doi:10.5061/dryad.rjdfn2z9m, CC0).",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Patients admitted by clinical diagnosis"
+    },
+    {
+     "add": "select_rows",
+     "as": "crp"
+    },
+    {
+     "connect": {
+      "from": "patients",
+      "to": "crp",
+      "port": "records"
+     }
+    },
+    {
+     "select": "crp"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"CRP_mgdl\"])",
+     "label": "CRP_mgdl",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "CRP (mg/L) per patient"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "chart_output",
+     "as": "crp-chart"
+    },
+    {
+     "connect": {
+      "from": "crp",
+      "to": "crp-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "crp-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-figure",
+     "label": "Draw",
+     "value": "strip",
+     "shown": "Range of each",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-rows",
+     "label": "One row for each",
+     "value": "Diagnosis",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-pickBy",
+     "label": "Pick out",
+     "value": "Diagnosis",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "C-reactive protein (mg/L) distribution by clinical diagnosis (n = 882)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Every patient a tick, ordered by median CRP; heavy overlap across sepsis, malaria, and viral RTI explains modest cutoff accuracy",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "CRP (mg/L; stored as CRP_mgdl)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021 (32 patients missing CRP excluded).",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "CRP (mg/L) range by clinical diagnosis"
+    },
+    {
+     "run": true
     }
    ]
   },
@@ -805,6 +1102,260 @@
     {
      "see": "sensitivity, specificity and the likelihood ratios of each test, the predictive values withheld with the reason",
      "check": "Three malaria tests against PCR"
+    },
+    {
+     "note": "The accuracy table holds every measure for every test. Each chart takes one measure from it."
+    },
+    {
+     "add": "select_rows",
+     "as": "sensitivity"
+    },
+    {
+     "connect": {
+      "from": "accuracy",
+      "to": "sensitivity",
+      "port": "records"
+     }
+    },
+    {
+     "select": "sensitivity"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"sensitivity, %\"])",
+     "label": "sensitivity, %",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Malaria tests: sensitivity (%)"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "sensitivity-chart"
+    },
+    {
+     "connect": {
+      "from": "sensitivity",
+      "to": "sensitivity-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "sensitivity-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Malaria tests: sensitivity (%) against PCR (n = 906)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "HRP2 RDT leads sensitivity at 90.4% (LR− 0.11), ahead of thick-smear microscopy (70.0%) and pLDH RDT (63.4%)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Sensitivity (%)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Malaria test",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021; S1 Data malaria PCR rule (333/906 positive).",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Malaria test sensitivity (%) vs PCR"
+    },
+    {
+     "add": "select_rows",
+     "as": "lr"
+    },
+    {
+     "connect": {
+      "from": "accuracy",
+      "to": "lr",
+      "port": "records"
+     }
+    },
+    {
+     "select": "lr"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"positive likelihood ratio\"])",
+     "label": "positive likelihood ratio",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Malaria tests: LR+ against PCR"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "lr-chart"
+    },
+    {
+     "connect": {
+      "from": "lr",
+      "to": "lr-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "lr-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Malaria tests: positive likelihood ratio (LR+) against PCR (n = 906)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Microscopy (LR+ 57.28) and pLDH RDT (LR+ 36.31) strongly rule malaria in compared with HRP2 RDT (LR+ 6.02)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Positive likelihood ratio (LR+)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Malaria test",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021; S1 Data malaria PCR rule (333/906 positive).",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Malaria test LR+ vs PCR"
+    },
+    {
+     "run": true
     }
    ]
   },
@@ -1613,6 +2164,260 @@
     {
      "see": "HRP2's specificity lower after recent treatment, pLDH's much the same",
      "check": "Rapid tests, antimalarials in the past two weeks"
+    },
+    {
+     "note": "The positive likelihood ratio of each rapid test, without and after recent antimalarials, one chart each."
+    },
+    {
+     "add": "select_rows",
+     "as": "untreated-lr"
+    },
+    {
+     "connect": {
+      "from": "untreated-accuracy",
+      "to": "untreated-lr",
+      "port": "records"
+     }
+    },
+    {
+     "select": "untreated-lr"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"positive likelihood ratio\"])",
+     "label": "positive likelihood ratio",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "No recent antimalarials: LR+"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "untreated-chart"
+    },
+    {
+     "connect": {
+      "from": "untreated-lr",
+      "to": "untreated-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "untreated-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Malaria RDTs without recent antimalarials: LR+ against PCR (n = 594)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "pLDH LR+ 62.17 (sens 74.7%, spec 98.8%); HRP2 LR+ 6.88 (sens 91.0%, spec 86.8%)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Positive likelihood ratio (LR+)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Rapid test",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021; pretreatment_malaria = 0.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "RDT LR+ without recent antimalarials"
+    },
+    {
+     "add": "select_rows",
+     "as": "treated-lr"
+    },
+    {
+     "connect": {
+      "from": "treated-accuracy",
+      "to": "treated-lr",
+      "port": "records"
+     }
+    },
+    {
+     "select": "treated-lr"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"positive likelihood ratio\"])",
+     "label": "positive likelihood ratio",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Recent antimalarials: LR+"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "treated-chart"
+    },
+    {
+     "connect": {
+      "from": "treated-lr",
+      "to": "treated-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "treated-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Malaria RDTs after recent antimalarials: LR+ against PCR (n = 304)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Recent antimalarials drop pLDH LR+ from 62.17 to 18.75 (sens 50.0%) and HRP2 LR+ from 6.88 to 4.48 (spec 80.0%)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Positive likelihood ratio (LR+)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Rapid test",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021; pretreatment_malaria = 1 or 2.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "RDT LR+ after recent antimalarials"
+    },
+    {
+     "run": true
     }
    ]
   },
@@ -2979,6 +3784,260 @@
     {
      "see": "sensitivity falling and specificity rising as each cutoff rises",
      "check": "CRP and procalcitonin against bacteremia"
+    },
+    {
+     "note": "Sensitivity and the positive likelihood ratio of each cutoff against bacteremia, one chart each."
+    },
+    {
+     "add": "select_rows",
+     "as": "sensitivity"
+    },
+    {
+     "connect": {
+      "from": "study",
+      "to": "sensitivity",
+      "port": "records"
+     }
+    },
+    {
+     "select": "sensitivity"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"sensitivity, %\"])",
+     "label": "sensitivity, %",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "CRP & PCT: sensitivity (%)"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "sensitivity-chart"
+    },
+    {
+     "connect": {
+      "from": "sensitivity",
+      "to": "sensitivity-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "sensitivity-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "CRP and procalcitonin: sensitivity (%) against bacteremia (n = 882)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Higher cutoffs drop sensitivity steeply (CRP 20→80 mg/L: 85.5%→56.4%; PCT 0.5→2 µg/L: 77.3%→52.7%)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Sensitivity (%)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Biomarker cutoff",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021; S1 Data bacteremia reference (110/882 positive).",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "CRP & PCT sensitivity (%) vs bacteremia"
+    },
+    {
+     "add": "select_rows",
+     "as": "lr"
+    },
+    {
+     "connect": {
+      "from": "study",
+      "to": "lr",
+      "port": "records"
+     }
+    },
+    {
+     "select": "lr"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "measure",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"positive likelihood ratio\"])",
+     "label": "positive likelihood ratio",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "CRP & PCT: LR+ against bacteremia"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "lr-chart"
+    },
+    {
+     "connect": {
+      "from": "lr",
+      "to": "lr-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "lr-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-renderer",
+     "label": "Chart enhancement",
+     "value": "vega-lite",
+     "shown": "Vega-Lite",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-orientation",
+     "label": "Orientation",
+     "value": "horizontal",
+     "shown": "Horizontal",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-bar-order",
+     "label": "Bar order",
+     "value": "largest",
+     "shown": "Largest first",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "CRP and procalcitonin: positive likelihood ratio (LR+) against bacteremia",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Every cutoff remains below LR+ 3 (1.46–2.65), showing neither biomarker strongly rules bacteremia in alone",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Positive likelihood ratio (LR+)",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Biomarker cutoff",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Post et al., Dryad 2021; S1 Data bacteremia reference (110/882 positive).",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "CRP & PCT LR+ vs bacteremia"
+    },
+    {
+     "run": true
     }
    ]
   }
