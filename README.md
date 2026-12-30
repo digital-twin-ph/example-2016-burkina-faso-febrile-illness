@@ -39,9 +39,13 @@ The paper's supplement gives both definitions (Post and others 2021, S1 Data). T
   sepsis, co-infection or HIV with superinfection (29 more), 116 in all. Culture alone, 87, is read as well, as a
   sensitivity check.
 
-**How patients were enrolled is not stated.** The design is declared with enrolment not stated. So sensitivity and
-specificity are reported, and the predictive values are withheld: they depend on how common the condition was among
-those enrolled.
+**How patients were enrolled is not stated.** The design is declared with enrolment not stated. So sensitivity,
+specificity and the likelihood ratios are reported, and the predictive values are withheld: they depend on how common
+the condition was among those enrolled.
+
+**The likelihood ratios** say how many times more often a result comes from a patient with the condition than from
+one without: LR+ = sensitivity / (1 − specificity), LR− = (1 − sensitivity) / specificity. They do not depend on how
+common the condition is, so they can be carried to another clinic's patients.
 
 ## The workflows
 
@@ -52,11 +56,11 @@ first, so coded columns are counted by value rather than averaged. Length of sta
 
 **2. How accurate are two rapid tests and microscopy for malaria, against PCR?** 906 patients with a PCR sample:
 
-| Test | a | b | c | d | Sensitivity, % (95% interval) | Specificity, % (95% interval) |
-| --- | --- | --- | --- | --- | --- | --- |
-| HRP2 rapid test (`malaria_RDT_hrp`) | 301 | 86 | 32 | 487 | 90.4 (86.7 to 93.1) | 85.0 (81.8 to 87.7) |
-| pLDH rapid test (`malaria_RDT_pldh`) | 211 | 10 | 122 | 563 | 63.4 (58.1 to 68.4) | 98.3 (96.8 to 99.0) |
-| Microscopy (`malaria_thick_smear`) | 233 | 7 | 100 | 566 | 70.0 (64.8 to 74.6) | 98.8 (97.5 to 99.4) |
+| Test | a | b | c | d | Sensitivity, % (95% interval) | Specificity, % (95% interval) | LR+ (95% interval) | LR− (95% interval) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HRP2 rapid test (`malaria_RDT_hrp`) | 301 | 86 | 32 | 487 | 90.4 (86.7 to 93.1) | 85.0 (81.8 to 87.7) | 6.02 (4.94 to 7.34) | 0.11 (0.08 to 0.16) |
+| pLDH rapid test (`malaria_RDT_pldh`) | 211 | 10 | 122 | 563 | 63.4 (58.1 to 68.4) | 98.3 (96.8 to 99.0) | 36.31 (19.54 to 67.48) | 0.37 (0.32 to 0.43) |
+| Microscopy (`malaria_thick_smear`) | 233 | 7 | 100 | 566 | 70.0 (64.8 to 74.6) | 98.8 (97.5 to 99.4) | 57.28 (27.34 to 120.00) | 0.30 (0.26 to 0.36) |
 
 a: test positive, malaria; b: test positive, no malaria; c: test negative, malaria; d: test negative, no malaria.
 
@@ -65,33 +69,33 @@ can stay in the blood for weeks after the parasites are cleared. The same refere
 took no antimalarials in the past two weeks (`pretreatment_malaria` 0, 600 patients) and for those who did (1 or 2, 306).
 The 8 who did not know are in neither group.
 
-| Test | Group | a | b | c | d | Sensitivity, % | Specificity, % |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| HRP2 | no recent antimalarials | 162 | 55 | 16 | 361 | 91.0 (85.8 to 94.8) | 86.8 (83.2 to 89.7) |
-| HRP2 | antimalarials in the past two weeks | 138 | 30 | 16 | 120 | 89.6 (83.7 to 93.9) | 80.0 (72.7 to 86.1) |
-| pLDH | no recent antimalarials | 133 | 5 | 45 | 411 | 74.7 (67.7 to 80.9) | 98.8 (97.2 to 99.5) |
-| pLDH | antimalarials in the past two weeks | 77 | 4 | 77 | 146 | 50.0 (41.8 to 58.2) | 97.3 (93.3 to 99.3) |
+| Test | Group | a | b | c | d | Sensitivity, % | Specificity, % | LR+ (95% interval) | LR− (95% interval) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HRP2 | no recent antimalarials | 162 | 55 | 16 | 361 | 91.0 (85.8 to 94.8) | 86.8 (83.2 to 89.7) | 6.88 (5.36 to 8.84) | 0.10 (0.06 to 0.17) |
+| HRP2 | antimalarials in the past two weeks | 138 | 30 | 16 | 120 | 89.6 (83.7 to 93.9) | 80.0 (72.7 to 86.1) | 4.48 (3.24 to 6.20) | 0.13 (0.08 to 0.21) |
+| pLDH | no recent antimalarials | 133 | 5 | 45 | 411 | 74.7 (67.7 to 80.9) | 98.8 (97.2 to 99.5) | 62.17 (25.90 to 149.19) | 0.26 (0.20 to 0.33) |
+| pLDH | antimalarials in the past two weeks | 77 | 4 | 77 | 146 | 50.0 (41.8 to 58.2) | 97.3 (93.3 to 99.3) | 18.75 (7.04 to 49.94) | 0.51 (0.44 to 0.60) |
 
 **4. Can CRP or procalcitonin rule bacteremia in or out?** 882 patients with both measured, 110 of them with
 bacteremia. Each cutoff is "at or above" against "below":
 
-| Cutoff | a | b | c | d | Sensitivity, % | Specificity, % |
-| --- | --- | --- | --- | --- | --- | --- |
-| CRP 20 mg/L | 94 | 427 | 16 | 345 | 85.5 (77.5 to 91.5) | 44.7 (41.2 to 48.2) |
-| CRP 40 mg/L | 81 | 307 | 29 | 465 | 73.6 (64.4 to 81.6) | 60.2 (56.7 to 63.6) |
-| CRP 80 mg/L | 62 | 164 | 48 | 608 | 56.4 (46.6 to 65.8) | 78.8 (75.7 to 81.5) |
-| PCT 0.5 µg/L | 85 | 409 | 25 | 363 | 77.3 (68.3 to 84.7) | 47.0 (43.5 to 50.5) |
-| PCT 2 µg/L | 58 | 237 | 52 | 535 | 52.7 (43.0 to 62.3) | 69.3 (66.0 to 72.5) |
+| Cutoff | a | b | c | d | Sensitivity, % | Specificity, % | LR+ (95% interval) | LR− (95% interval) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CRP 20 mg/L | 94 | 427 | 16 | 345 | 85.5 (77.5 to 91.5) | 44.7 (41.2 to 48.2) | 1.54 (1.40 to 1.71) | 0.33 (0.21 to 0.52) |
+| CRP 40 mg/L | 81 | 307 | 29 | 465 | 73.6 (64.4 to 81.6) | 60.2 (56.7 to 63.6) | 1.85 (1.61 to 2.13) | 0.44 (0.32 to 0.60) |
+| CRP 80 mg/L | 62 | 164 | 48 | 608 | 56.4 (46.6 to 65.8) | 78.8 (75.7 to 81.5) | 2.65 (2.14 to 3.28) | 0.55 (0.45 to 0.69) |
+| PCT 0.5 µg/L | 85 | 409 | 25 | 363 | 77.3 (68.3 to 84.7) | 47.0 (43.5 to 50.5) | 1.46 (1.29 to 1.65) | 0.48 (0.34 to 0.69) |
+| PCT 2 µg/L | 58 | 237 | 52 | 535 | 52.7 (43.0 to 62.3) | 69.3 (66.0 to 72.5) | 1.72 (1.40 to 2.11) | 0.68 (0.56 to 0.84) |
 
 The same five cutoffs are read against culture alone in the same workflow.
 
 **How the figures were checked.** Every count above was counted again in Python from `data/ims-febrile-illness.csv`,
 and the from-scratch test in Fieldwork checks each one. An interval is exact (Clopper-Pearson) where its denominator is
-under 300, and the Wilson score from 300. The Validation Lab checks both against scipy and statsmodels (check 70).
+under 300, and the Wilson score from 300. A likelihood ratio's interval is the Katz log interval of a ratio of two
+proportions. The Validation Lab checks all three against scipy and statsmodels (check 70).
 
 ## Limits
 
-- **Likelihood ratios are not given.** Fieldwork does not compute them yet.
 - **Which of `sexe` 1 and 2 is male is not stated.** The file's ratios of 1 to 2 are close to the paper's
   male-to-female ratios if 1 is male, but that is a reading, not a statement.
 - **The rules give the study's definitions as its supplement states them.** They have not been checked against the
