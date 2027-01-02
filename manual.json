@@ -937,29 +937,6 @@
      "dialog": "Study design"
     },
     {
-     "note": "Who allocated an exposure: every patient had every test, so no exposure was allocated, and this question is left unanswered."
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
-     "click": "label.design-choice:has(input[value=\"T1.1\"])",
-     "label": "One period",
-     "dialog": "Study design"
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
      "click": "label.design-choice:has(input[value=\"DA1.3\"])",
      "label": "Not sure or not stated",
      "dialog": "Study design"
@@ -1017,19 +994,19 @@
     },
     {
      "choose": "twobytwo-outcome",
-     "label": "Outcome column",
+     "label": "Reference standard column",
      "value": "malaria_pcr",
      "dialog": "Two-by-two table"
     },
     {
      "fill": "twobytwo-case",
-     "label": "Case",
+     "label": "Condition present",
      "value": "positive",
      "dialog": "Two-by-two table"
     },
     {
      "fill": "twobytwo-noncase",
-     "label": "Non-case",
+     "label": "Condition absent",
      "value": "negative",
      "dialog": "Two-by-two table"
     },
@@ -1050,13 +1027,13 @@
     },
     {
      "choose": "twobytwo-exposed",
-     "label": "Exposed",
+     "label": "Test positive",
      "value": "1",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-unexposed",
-     "label": "Unexposed",
+     "label": "Test negative",
      "value": "0",
      "dialog": "Two-by-two table"
     },
@@ -1779,29 +1756,6 @@
      "dialog": "Study design"
     },
     {
-     "note": "Who allocated an exposure: every patient had every test, so no exposure was allocated, and this question is left unanswered."
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
-     "click": "label.design-choice:has(input[value=\"T1.1\"])",
-     "label": "One period",
-     "dialog": "Study design"
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
      "click": "label.design-choice:has(input[value=\"DA1.3\"])",
      "label": "Not sure or not stated",
      "dialog": "Study design"
@@ -1977,19 +1931,19 @@
     },
     {
      "choose": "twobytwo-outcome",
-     "label": "Outcome column",
+     "label": "Reference standard column",
      "value": "malaria_pcr",
      "dialog": "Two-by-two table"
     },
     {
      "fill": "twobytwo-case",
-     "label": "Case",
+     "label": "Condition present",
      "value": "positive",
      "dialog": "Two-by-two table"
     },
     {
      "fill": "twobytwo-noncase",
-     "label": "Non-case",
+     "label": "Condition absent",
      "value": "negative",
      "dialog": "Two-by-two table"
     },
@@ -2005,13 +1959,13 @@
     },
     {
      "choose": "twobytwo-exposed",
-     "label": "Exposed",
+     "label": "Test positive",
      "value": "1",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-unexposed",
-     "label": "Unexposed",
+     "label": "Test negative",
      "value": "0",
      "dialog": "Two-by-two table"
     },
@@ -2084,19 +2038,19 @@
     },
     {
      "choose": "twobytwo-outcome",
-     "label": "Outcome column",
+     "label": "Reference standard column",
      "value": "malaria_pcr",
      "dialog": "Two-by-two table"
     },
     {
      "fill": "twobytwo-case",
-     "label": "Case",
+     "label": "Condition present",
      "value": "positive",
      "dialog": "Two-by-two table"
     },
     {
      "fill": "twobytwo-noncase",
-     "label": "Non-case",
+     "label": "Condition absent",
      "value": "negative",
      "dialog": "Two-by-two table"
     },
@@ -2112,13 +2066,13 @@
     },
     {
      "choose": "twobytwo-exposed",
-     "label": "Exposed",
+     "label": "Test positive",
      "value": "1",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-unexposed",
-     "label": "Unexposed",
+     "label": "Test negative",
      "value": "0",
      "dialog": "Two-by-two table"
     },
@@ -3465,29 +3419,6 @@
      "dialog": "Study design"
     },
     {
-     "note": "Who allocated an exposure: every patient had every test, so no exposure was allocated, and this question is left unanswered."
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
-     "click": "label.design-choice:has(input[value=\"T1.1\"])",
-     "label": "One period",
-     "dialog": "Study design"
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
-     "click": "#design-next",
-     "label": "Next",
-     "dialog": "Study design"
-    },
-    {
      "click": "label.design-choice:has(input[value=\"DA1.3\"])",
      "label": "Not sure or not stated",
      "dialog": "Study design"
@@ -3567,19 +3498,19 @@
     },
     {
      "choose": "twobytwo-outcome",
-     "label": "Outcome column",
+     "label": "Reference standard column",
      "value": "bacteremia",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-case",
-     "label": "Case",
+     "label": "Condition present",
      "value": "yes",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-noncase",
-     "label": "Non-case",
+     "label": "Condition absent",
      "value": "no",
      "dialog": "Two-by-two table"
     },
@@ -3610,13 +3541,13 @@
     },
     {
      "choose": "twobytwo-exposed",
-     "label": "Exposed",
+     "label": "Test positive",
      "value": "at or above",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-unexposed",
-     "label": "Unexposed",
+     "label": "Test negative",
      "value": "below",
      "dialog": "Two-by-two table"
     },
@@ -3689,19 +3620,19 @@
     },
     {
      "choose": "twobytwo-outcome",
-     "label": "Outcome column",
+     "label": "Reference standard column",
      "value": "bacteremia_culture",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-case",
-     "label": "Case",
+     "label": "Condition present",
      "value": "yes",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-noncase",
-     "label": "Non-case",
+     "label": "Condition absent",
      "value": "no",
      "dialog": "Two-by-two table"
     },
@@ -3732,13 +3663,13 @@
     },
     {
      "choose": "twobytwo-exposed",
-     "label": "Exposed",
+     "label": "Test positive",
      "value": "at or above",
      "dialog": "Two-by-two table"
     },
     {
      "choose": "twobytwo-unexposed",
-     "label": "Unexposed",
+     "label": "Test negative",
      "value": "below",
      "dialog": "Two-by-two table"
     },
